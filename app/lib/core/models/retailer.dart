@@ -42,9 +42,4 @@ class Retailer {
       isAvailable: isAvailable ?? this.isAvailable,
     );
   }
-
-  @override
-  String toString() {
-    return 'Retailer(id: $id, name: $name, isAvailable: $isAvailable)';
-  }
 }

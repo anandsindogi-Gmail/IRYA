@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import 'package:app/core/theme/app_theme.dart';
-import 'package:app/features/home/home_screen.dart';
+import 'package:app/features/onboarding/data/pin_service.dart';
+import 'package:app/features/onboarding/screens/pin_entry_screen.dart';
 
 class IryaApp extends StatelessWidget {
   const IryaApp({super.key});
@@ -11,7 +13,9 @@ class IryaApp extends StatelessWidget {
       title: 'IRYA',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const HomeScreen(),
+      home: PinEntryScreen(
+        pinService: PinService(),
+      ),
     );
   }
 }

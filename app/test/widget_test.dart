@@ -1,12 +1,31 @@
+import 'package:app/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:app/app.dart';
-
 void main() {
-  testWidgets('Home screen renders headline', (WidgetTester tester) async {
-    await tester.pumpWidget(const IryaApp());
+  testWidgets(
+    'IRYA delivery location screen renders',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(const IryaApp());
 
-    expect(find.text('Search Once. Shop Smarter.'), findsOneWidget);
-    expect(find.text('IRYA'), findsOneWidget);
-  });
+      expect(
+        find.text('Set Delivery Location'),
+        findsOneWidget,
+      );
+
+      expect(
+        find.text('Enter your delivery location PIN code'),
+        findsOneWidget,
+      );
+
+      expect(
+        find.text('PIN Code'),
+        findsOneWidget,
+      );
+
+      expect(
+        find.text('Continue'),
+        findsOneWidget,
+      );
+    },
+  );
 }

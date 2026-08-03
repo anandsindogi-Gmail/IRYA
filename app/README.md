@@ -1,17 +1,67 @@
-# app
+# IRYA
 
-A new Flutter project.
+IRYA is a smart shopping comparison platform that helps users find the best place to buy products based on price, offers, delivery time, and retailer availability.
 
-## Getting Started
+## Vision
 
-This project is a starting point for a Flutter application.
+Help users answer one simple question:
 
-A few resources to get you started if this is your first Flutter project:
+> **Where should I buy this product today?**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Instead of shopping on just one platform, IRYA compares multiple retailers so users can make informed purchasing decisions.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## Current Features
+
+- PIN-based onboarding
+- Dynamic location detection (mock data)
+- Home screen with delivery location
+- Product search
+- Product comparison prototype
+
+---
+
+## Technology Stack
+
+- Flutter
+- Dart
+
+> The application currently uses mock data for products and locations. Live APIs and a backend will be added in future versions.
+
+---
+
+## Project Structure
+
+```
+app/
+├── lib/
+│   ├── core/
+│   ├── features/
+│   │   ├── onboarding/
+│   │   ├── home/
+│   │   └── compare/
+│   └── main.dart
+```
+
+---
+
+## Roadmap
+
+- Live retailer pricing
+- Delivery estimates
+- Offers and discounts
+- Best value recommendations
+- User accounts
+- Favorites
+- Backend API
+- PostgreSQL database
+- AI shopping recommendations
+
+---
+
+## Current Status
+
+**Version:** 0.1.0
+
+**Stage:** Prototype (MVP)

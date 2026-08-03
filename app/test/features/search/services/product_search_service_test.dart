@@ -1,22 +1,31 @@
+import 'package:app/features/search/repositories/mock_product_repository.dart';
 import 'package:app/features/search/services/product_search_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  late ProductSearchService searchService;
+
+  setUp(() {
+    searchService = const ProductSearchService(
+      productRepository: MockProductRepository(),
+    );
+  });
+
   group('ProductSearchService', () {
     test('returns empty results for an empty query', () {
-      final results = ProductSearchService.search('');
+      final results = searchService.search('');
 
       expect(results, isEmpty);
     });
 
     test('returns empty results for a whitespace-only query', () {
-      final results = ProductSearchService.search('   ');
+      final results = searchService.search('   ');
 
       expect(results, isEmpty);
     });
 
     test('searches by category', () {
-      final results = ProductSearchService.search('milk');
+      final results = searchService.search('milk');
 
       expect(results, isNotEmpty);
       expect(
@@ -28,7 +37,7 @@ void main() {
     });
 
     test('searches by brand', () {
-      final results = ProductSearchService.search('Fortune');
+      final results = searchService.search('Fortune');
 
       expect(results, isNotEmpty);
       expect(
@@ -40,7 +49,7 @@ void main() {
     });
 
     test('searches by product name', () {
-      final results = ProductSearchService.search('Basmati');
+      final results = searchService.search('Basmati');
 
       expect(results, isNotEmpty);
       expect(
@@ -52,7 +61,7 @@ void main() {
     });
 
     test('searches by quantity', () {
-      final results = ProductSearchService.search('5 kg');
+      final results = searchService.search('5 kg');
 
       expect(results, isNotEmpty);
       expect(
@@ -64,10 +73,8 @@ void main() {
     });
 
     test('search is case insensitive', () {
-      final lowerCaseResults = ProductSearchService.search('milk');
-      final upperCaseResults = ProductSearchService.search('MILK');
-
-      expect(upperCaseResults.length, lowerCaseResults.length);
+      final lowerCaseResults = searchService.search('milk');
+      final upperCaseResults = searchService.search('MILK');
 
       expect(
         upperCaseResults.map((item) => item.id).toList(),
@@ -76,8 +83,8 @@ void main() {
     });
 
     test('trims leading and trailing whitespace', () {
-      final normalResults = ProductSearchService.search('rice');
-      final paddedResults = ProductSearchService.search('   rice   ');
+      final normalResults = searchService.search('rice');
+      final paddedResults = searchService.search('   rice   ');
 
       expect(
         paddedResults.map((item) => item.id).toList(),
@@ -87,7 +94,7 @@ void main() {
 
     test('supports combined searchable text', () {
       final results =
-          ProductSearchService.search('India Gate Basmati Rice 5 kg');
+          searchService.search('India Gate Basmati Rice 5 kg');
 
       expect(results, isNotEmpty);
       expect(results.first.id, 'RICE001');
@@ -95,7 +102,7 @@ void main() {
 
     test('returns no results for an unknown product', () {
       final results =
-          ProductSearchService.search('product-that-does-not-exist');
+          searchService.search('product-that-does-not-exist');
 
       expect(results, isEmpty);
     });

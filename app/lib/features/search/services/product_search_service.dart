@@ -1,17 +1,23 @@
-import 'package:app/features/search/data/grocery_catalog.dart';
 import 'package:app/features/search/models/grocery_item.dart';
+import 'package:app/features/search/repositories/product_repository.dart';
 
 class ProductSearchService {
-  const ProductSearchService._();
+  final ProductRepository productRepository;
 
-  static List<GroceryItem> search(String value) {
+  const ProductSearchService({
+    required this.productRepository,
+  });
+
+  List<GroceryItem> search(String value) {
     final query = value.trim().toLowerCase();
 
     if (query.isEmpty) {
       return [];
     }
 
-    return GroceryCatalog.items.where((item) {
+    final products = productRepository.getProducts();
+
+    return products.where((item) {
       final searchableText = [
         item.category,
         item.brand,

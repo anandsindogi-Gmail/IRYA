@@ -10,10 +10,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 class HomeScreen extends StatefulWidget {
   final UserContext userContext;
+  final ProductSearchService productSearchService;
 
   const HomeScreen({
     super.key,
     required this.userContext,
+    required this.productSearchService,
   });
 
   @override
@@ -39,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _search(String value) {
     setState(() {
-      _results = ProductSearchService.search(value);
+      _results = widget.productSearchService.search(value);
     });
   }
 

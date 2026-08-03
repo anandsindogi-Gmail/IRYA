@@ -1,14 +1,17 @@
 import 'package:app/features/home/home_screen.dart';
+import 'package:app/features/search/services/product_search_service.dart';
 import 'package:flutter/material.dart';
 
 import '../data/pin_service.dart';
 
 class PinEntryScreen extends StatefulWidget {
   final PinService pinService;
+  final ProductSearchService productSearchService;
 
   const PinEntryScreen({
     super.key,
     required this.pinService,
+    required this.productSearchService,
   });
 
   @override
@@ -34,7 +37,9 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
 
     final userContext = await widget.pinService.validatePin(pin);
 
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
 
     setState(() {
       _isLoading = false;
@@ -52,6 +57,7 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
       MaterialPageRoute(
         builder: (_) => HomeScreen(
           userContext: userContext,
+          productSearchService: widget.productSearchService,
         ),
       ),
     );
@@ -59,7 +65,9 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
 
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
+      SnackBar(
+        content: Text(message),
+      ),
     );
   }
 
@@ -77,7 +85,9 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 500),
+              constraints: const BoxConstraints(
+                maxWidth: 500,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

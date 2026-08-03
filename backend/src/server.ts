@@ -1,6 +1,8 @@
 import cors from 'cors';
 import express from 'express';
 
+import { products } from './data/products.js';
+
 const app = express();
 
 const port = Number(process.env.PORT ?? 3000);
@@ -31,11 +33,27 @@ app.get('/products', (request, response) => {
     });
   }
 
+  const normalizedQuery = query.toLowerCase();
+
+  const matchedProducts = products.filter((product) => {
+    const searchableText = [
+      product.category,
+      product.brand,
+      product.name,
+      product.quantity,
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    return searchableText.includes(normalizedQuery);
+  });
+
   return response.json({
-    products: [],
+    products: matchedProducts,
     meta: {
       query,
       pinCode,
+      count: matchedProducts.length,
     },
   });
 });

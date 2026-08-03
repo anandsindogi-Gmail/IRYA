@@ -6,7 +6,7 @@ class MockProductRepository implements ProductRepository {
   const MockProductRepository();
 
   @override
-  List<GroceryItem> getProducts() {
+  Future<List<GroceryItem>> getProducts() async {
     return GroceryCatalog.items;
   }
 }

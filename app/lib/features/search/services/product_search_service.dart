@@ -8,14 +8,14 @@ class ProductSearchService {
     required this.productRepository,
   });
 
-  List<GroceryItem> search(String value) {
+  Future<List<GroceryItem>> search(String value) async {
     final query = value.trim().toLowerCase();
 
     if (query.isEmpty) {
       return [];
     }
 
-    final products = productRepository.getProducts();
+    final products = await productRepository.getProducts();
 
     return products.where((item) {
       final searchableText = [

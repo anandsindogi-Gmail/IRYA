@@ -12,20 +12,20 @@ void main() {
   });
 
   group('ProductSearchService', () {
-    test('returns empty results for an empty query', () {
-      final results = searchService.search('');
+    test('returns empty results for an empty query', () async {
+      final results = await searchService.search('');
 
       expect(results, isEmpty);
     });
 
-    test('returns empty results for a whitespace-only query', () {
-      final results = searchService.search('   ');
+    test('returns empty results for a whitespace-only query', () async {
+      final results = await searchService.search('   ');
 
       expect(results, isEmpty);
     });
 
-    test('searches by category', () {
-      final results = searchService.search('milk');
+    test('searches by category', () async {
+      final results = await searchService.search('milk');
 
       expect(results, isNotEmpty);
       expect(
@@ -36,8 +36,8 @@ void main() {
       );
     });
 
-    test('searches by brand', () {
-      final results = searchService.search('Fortune');
+    test('searches by brand', () async {
+      final results = await searchService.search('Fortune');
 
       expect(results, isNotEmpty);
       expect(
@@ -48,8 +48,8 @@ void main() {
       );
     });
 
-    test('searches by product name', () {
-      final results = searchService.search('Basmati');
+    test('searches by product name', () async {
+      final results = await searchService.search('Basmati');
 
       expect(results, isNotEmpty);
       expect(
@@ -60,8 +60,8 @@ void main() {
       );
     });
 
-    test('searches by quantity', () {
-      final results = searchService.search('5 kg');
+    test('searches by quantity', () async {
+      final results = await searchService.search('5 kg');
 
       expect(results, isNotEmpty);
       expect(
@@ -72,9 +72,9 @@ void main() {
       );
     });
 
-    test('search is case insensitive', () {
-      final lowerCaseResults = searchService.search('milk');
-      final upperCaseResults = searchService.search('MILK');
+    test('search is case insensitive', () async {
+      final lowerCaseResults = await searchService.search('milk');
+      final upperCaseResults = await searchService.search('MILK');
 
       expect(
         upperCaseResults.map((item) => item.id).toList(),
@@ -82,9 +82,9 @@ void main() {
       );
     });
 
-    test('trims leading and trailing whitespace', () {
-      final normalResults = searchService.search('rice');
-      final paddedResults = searchService.search('   rice   ');
+    test('trims leading and trailing whitespace', () async {
+      final normalResults = await searchService.search('rice');
+      final paddedResults = await searchService.search('   rice   ');
 
       expect(
         paddedResults.map((item) => item.id).toList(),
@@ -92,17 +92,17 @@ void main() {
       );
     });
 
-    test('supports combined searchable text', () {
+    test('supports combined searchable text', () async {
       final results =
-          searchService.search('India Gate Basmati Rice 5 kg');
+          await searchService.search('India Gate Basmati Rice 5 kg');
 
       expect(results, isNotEmpty);
       expect(results.first.id, 'RICE001');
     });
 
-    test('returns no results for an unknown product', () {
+    test('returns no results for an unknown product', () async {
       final results =
-          searchService.search('product-that-does-not-exist');
+          await searchService.search('product-that-does-not-exist');
 
       expect(results, isEmpty);
     });

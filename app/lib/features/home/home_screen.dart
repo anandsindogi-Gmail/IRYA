@@ -27,11 +27,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<GroceryItem> _results = [];
 
-  @override
-  void initState() {
-    super.initState();
-    _results = [];
-  }
+  bool _isSearching = false;
+  String? _searchError;
+
+  int _searchRequestId = 0;
 
   @override
   void dispose() {
@@ -39,10 +38,47 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  void _search(String value) {
+  Future<void> _search(String value) async {
+    final requestId = ++_searchRequestId;
+    final query = value.trim();
+
+    if (query.isEmpty) {
+      setState(() {
+        _results = [];
+        _isSearching = false;
+        _searchError = null;
+      });
+
+      return;
+    }
+
     setState(() {
-      _results = widget.productSearchService.search(value);
+      _isSearching = true;
+      _searchError = null;
     });
+
+    try {
+      final results = await widget.productSearchService.search(value);
+
+      if (!mounted || requestId != _searchRequestId) {
+        return;
+      }
+
+      setState(() {
+        _results = results;
+        _isSearching = false;
+      });
+    } catch (_) {
+      if (!mounted || requestId != _searchRequestId) {
+        return;
+      }
+
+      setState(() {
+        _results = [];
+        _isSearching = false;
+        _searchError = 'Unable to load products. Please try again.';
+      });
+    }
   }
 
   Retailer? _getRetailer(String retailerId) {
@@ -136,6 +172,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 decoration: InputDecoration(
                   hintText: 'Search milk, rice, atta...',
                   prefixIcon: const Icon(Icons.search),
+                  suffixIcon: _isSearching
+                      ? const Padding(
+                          padding: EdgeInsets.all(12),
+                          child: SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                            ),
+                          ),
+                        )
+                      : null,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -143,21 +191,40 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 20),
               Expanded(
-                child: _results.isEmpty
-                    ? _emptyState()
-                    : ListView.builder(
-                        itemCount: _results.length,
-                        itemBuilder: (context, index) {
-                          final item = _results[index];
-
-                          return _productCard(item);
-                        },
-                      ),
+                child: _buildSearchContent(),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildSearchContent() {
+    if (_searchError != null) {
+      return Center(
+        child: Text(
+          _searchError!,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Colors.grey,
+            fontSize: 16,
+          ),
+        ),
+      );
+    }
+
+    if (_results.isEmpty) {
+      return _emptyState();
+    }
+
+    return ListView.builder(
+      itemCount: _results.length,
+      itemBuilder: (context, index) {
+        final item = _results[index];
+
+        return _productCard(item);
+      },
     );
   }
 
@@ -173,6 +240,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       );
+    }
+
+    if (_isSearching) {
+      return const SizedBox.shrink();
     }
 
     return const Center(

@@ -13,19 +13,46 @@ void main() {
 
   group('ProductSearchService', () {
     test('returns empty results for an empty query', () async {
-      final results = await searchService.search('');
+      final results = await searchService.search(
+        query: '',
+        pinCode: '560037',
+      );
 
       expect(results, isEmpty);
     });
 
     test('returns empty results for a whitespace-only query', () async {
-      final results = await searchService.search('   ');
+      final results = await searchService.search(
+        query: '   ',
+        pinCode: '560037',
+      );
+
+      expect(results, isEmpty);
+    });
+
+    test('returns empty results when PIN code is empty', () async {
+      final results = await searchService.search(
+        query: 'milk',
+        pinCode: '',
+      );
+
+      expect(results, isEmpty);
+    });
+
+    test('returns empty results when PIN code is whitespace only', () async {
+      final results = await searchService.search(
+        query: 'milk',
+        pinCode: '   ',
+      );
 
       expect(results, isEmpty);
     });
 
     test('searches by category', () async {
-      final results = await searchService.search('milk');
+      final results = await searchService.search(
+        query: 'milk',
+        pinCode: '560037',
+      );
 
       expect(results, isNotEmpty);
       expect(
@@ -37,7 +64,10 @@ void main() {
     });
 
     test('searches by brand', () async {
-      final results = await searchService.search('Fortune');
+      final results = await searchService.search(
+        query: 'Fortune',
+        pinCode: '560037',
+      );
 
       expect(results, isNotEmpty);
       expect(
@@ -49,7 +79,10 @@ void main() {
     });
 
     test('searches by product name', () async {
-      final results = await searchService.search('Basmati');
+      final results = await searchService.search(
+        query: 'Basmati',
+        pinCode: '560037',
+      );
 
       expect(results, isNotEmpty);
       expect(
@@ -61,7 +94,10 @@ void main() {
     });
 
     test('searches by quantity', () async {
-      final results = await searchService.search('5 kg');
+      final results = await searchService.search(
+        query: '5 kg',
+        pinCode: '560037',
+      );
 
       expect(results, isNotEmpty);
       expect(
@@ -73,8 +109,15 @@ void main() {
     });
 
     test('search is case insensitive', () async {
-      final lowerCaseResults = await searchService.search('milk');
-      final upperCaseResults = await searchService.search('MILK');
+      final lowerCaseResults = await searchService.search(
+        query: 'milk',
+        pinCode: '560037',
+      );
+
+      final upperCaseResults = await searchService.search(
+        query: 'MILK',
+        pinCode: '560037',
+      );
 
       expect(
         upperCaseResults.map((item) => item.id).toList(),
@@ -82,9 +125,16 @@ void main() {
       );
     });
 
-    test('trims leading and trailing whitespace', () async {
-      final normalResults = await searchService.search('rice');
-      final paddedResults = await searchService.search('   rice   ');
+    test('trims leading and trailing query whitespace', () async {
+      final normalResults = await searchService.search(
+        query: 'rice',
+        pinCode: '560037',
+      );
+
+      final paddedResults = await searchService.search(
+        query: '   rice   ',
+        pinCode: '560037',
+      );
 
       expect(
         paddedResults.map((item) => item.id).toList(),
@@ -93,16 +143,20 @@ void main() {
     });
 
     test('supports combined searchable text', () async {
-      final results =
-          await searchService.search('India Gate Basmati Rice 5 kg');
+      final results = await searchService.search(
+        query: 'India Gate Basmati Rice 5 kg',
+        pinCode: '560037',
+      );
 
       expect(results, isNotEmpty);
       expect(results.first.id, 'RICE001');
     });
 
     test('returns no results for an unknown product', () async {
-      final results =
-          await searchService.search('product-that-does-not-exist');
+      final results = await searchService.search(
+        query: 'product-that-does-not-exist',
+        pinCode: '560037',
+      );
 
       expect(results, isEmpty);
     });

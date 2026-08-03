@@ -6,7 +6,25 @@ class MockProductRepository implements ProductRepository {
   const MockProductRepository();
 
   @override
-  Future<List<GroceryItem>> getProducts() async {
-    return GroceryCatalog.items;
+  Future<List<GroceryItem>> searchProducts({
+    required String query,
+    required String pinCode,
+  }) async {
+    final normalizedQuery = query.trim().toLowerCase();
+
+    if (normalizedQuery.isEmpty) {
+      return [];
+    }
+
+    return GroceryCatalog.items.where((item) {
+      final searchableText = [
+        item.category,
+        item.brand,
+        item.name,
+        item.quantity,
+      ].join(' ').toLowerCase();
+
+      return searchableText.contains(normalizedQuery);
+    }).toList();
   }
 }

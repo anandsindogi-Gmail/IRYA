@@ -8,24 +8,24 @@ class ProductSearchService {
     required this.productRepository,
   });
 
-  Future<List<GroceryItem>> search(String value) async {
-    final query = value.trim().toLowerCase();
+  Future<List<GroceryItem>> search({
+    required String query,
+    required String pinCode,
+  }) async {
+    final normalizedQuery = query.trim();
+    final normalizedPinCode = pinCode.trim();
 
-    if (query.isEmpty) {
+    if (normalizedQuery.isEmpty) {
       return [];
     }
 
-    final products = await productRepository.getProducts();
+    if (normalizedPinCode.isEmpty) {
+      return [];
+    }
 
-    return products.where((item) {
-      final searchableText = [
-        item.category,
-        item.brand,
-        item.name,
-        item.quantity,
-      ].join(' ').toLowerCase();
-
-      return searchableText.contains(query);
-    }).toList();
+    return productRepository.searchProducts(
+      query: normalizedQuery,
+      pinCode: normalizedPinCode,
+    );
   }
 }

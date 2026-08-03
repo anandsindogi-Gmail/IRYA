@@ -58,7 +58,10 @@ class _HomeScreenState extends State<HomeScreen> {
     });
 
     try {
-      final results = await widget.productSearchService.search(value);
+      final results = await widget.productSearchService.search(
+        query: query,
+        pinCode: widget.userContext.pinCode,
+      );
 
       if (!mounted || requestId != _searchRequestId) {
         return;

@@ -10,7 +10,13 @@ class ApiProductRepository implements ProductRepository {
   });
 
   @override
-  Future<List<GroceryItem>> getProducts() {
-    return dataSource.fetchProducts();
+  Future<List<GroceryItem>> searchProducts({
+    required String query,
+    required String pinCode,
+  }) {
+    return dataSource.searchProducts(
+      query: query,
+      pinCode: pinCode,
+    );
   }
 }

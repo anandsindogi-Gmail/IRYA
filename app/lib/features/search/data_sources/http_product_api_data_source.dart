@@ -15,9 +15,33 @@ class HttpProductApiDataSource implements ProductApiDataSource {
   });
 
   @override
-  Future<List<GroceryItem>> fetchProducts() async {
+  Future<List<GroceryItem>> searchProducts({
+    required String query,
+    required String pinCode,
+  }) async {
+    final normalizedQuery = query.trim();
+    final normalizedPinCode = pinCode.trim();
+
+    if (normalizedQuery.isEmpty) {
+      return [];
+    }
+
+    if (normalizedPinCode.isEmpty) {
+      throw const ProductApiException(
+        'PIN code is required to search products.',
+      );
+    }
+
+    final requestUri = productsUri.replace(
+      queryParameters: {
+        ...productsUri.queryParameters,
+        'query': normalizedQuery,
+        'pinCode': normalizedPinCode,
+      },
+    );
+
     final response = await client.get(
-      productsUri,
+      requestUri,
       headers: const {
         'Accept': 'application/json',
       },
